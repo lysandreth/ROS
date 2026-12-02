@@ -76,6 +76,7 @@ QtObject {
     property real materialOpacity: 0.86
     property string accentName: "blue"
     property bool reduceTransparency: false
+    property bool glassSettingsGroups: false
     property bool reduceMotion: false
     property bool nativeBlurAvailable: false
 

@@ -6,7 +6,10 @@ import "../../../Kos/Ui"
 // One material recipe for controls, notifications and their glass buttons.
 // Hosts supply geometry, clipping and transition opacity, not a second tint.
 LiquidGlassPanel {
-    cornerExponent: 2.0
+    // Keep the legacy rounded mask unless the compositor can draw the
+    // fuller curve within the same sampled region.
+    cornerExponent: continuousBlurSupported && !tonal
+        ? AppearanceTokens.shape.cornerExponent : 2.0
     baseColor: ThemeService.backgroundColor
     material: "regular"
     materialDepth: 0

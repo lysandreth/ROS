@@ -33,8 +33,11 @@ Item {
     // Sigma is logical pixels; tint never fades the filtered backdrop.
     property real blurSigma: -1
     property int effectType: SurfaceShape.Liquid
-    property color tintColor: "black"
-    property real tintOpacity: 0
+    property color tintColor: AppearanceTokens.glass.tint
+    // Give readable panels a common tint while leaving clear effects and
+    // explicitly styled hosts in control of their finish.
+    property real tintOpacity: scrimEnabled && !frostOnly
+        ? AppearanceTokens.glass.panelTintOpacity : 0
     property real effectOpacity: 1.0
     property string readability: "inherit"
     readonly property string _effectiveReadability: readability === "inherit" ? scrimLevel : readability

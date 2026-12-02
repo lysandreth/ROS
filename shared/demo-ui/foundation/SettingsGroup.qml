@@ -1,14 +1,15 @@
 import QtQuick
 import QtQuick.Layouts
 
-// Ordinary settings section. Only supplied controls may use liquid material.
+// Section chrome over the host scene. The host can opt into a translucent fill.
 Item {
     id: root
     default property alias content: items.data
     property string title: ""
     property color backgroundColor: AppTheme.dark ? "#242426" : "#f7f7f7"
     property color titleColor: AppTheme.text
-    property real cornerRadius: 12
+    readonly property bool translucent: AppTheme.glassSettingsGroups && !AppTheme.reduceTransparency
+    property real cornerRadius: translucent ? 16 : 12
     property real titleSpacing: 6
     property real verticalPadding: 2
     property alias titleFont: heading.font
@@ -42,8 +43,12 @@ Item {
         width: parent.width
         height: items.implicitHeight + root.verticalPadding * 2
         radius: root.cornerRadius
-        color: root.backgroundColor
-        border.width: 0
+        color: root.translucent
+            ? Qt.rgba(root.backgroundColor.r, root.backgroundColor.g,
+                      root.backgroundColor.b, root.backgroundColor.a * 0.78)
+            : root.backgroundColor
+        border.width: root.translucent ? 1 : 0
+        border.color: AppTheme.dark ? Qt.rgba(1, 1, 1, 0.14) : Qt.rgba(0.22, 0.18, 0.16, 0.12)
     },
 
     ColumnLayout {

@@ -29,6 +29,7 @@ ApplicationWindow {
         && GraphicsInfo.api !== GraphicsInfo.Software
     Binding { target: Demo.AppTheme; property: "appearanceMode"; value: theme.dark ? "dark" : "light" }
     Binding { target: Demo.AppTheme; property: "compactDesign"; value: true }
+    Binding { target: Demo.AppTheme; property: "glassSettingsGroups"; value: window.liquidEnabled }
     Binding { target: Demo.AppTheme; property: "reduceMotion"; value: Foundation.AppTheme.reduceMotion }
     Binding { target: Demo.AppTheme; property: "reduceTransparency"; value: Foundation.AppTheme.reduceTransparency }
     Binding { target: Demo.ControlForm; property: "materialForm"; value: !window.liquidEnabled }
@@ -184,7 +185,7 @@ ApplicationWindow {
             const value = window.materialPalette[name]
             return value === undefined ? losValue : value
         }
-        // Opaque neutral planes; optical material belongs to floating controls.
+        // Base colours also serve the solid and software rendering paths.
         readonly property color background: role("surface", dark ? "#171c30" : "#fcf8f5")
         readonly property color sidebar: role("surface_container_low", dark ? "#171c30" : "#f4eee9")
         readonly property color contentSurface: role("surface_container_low", dark ? "#101426" : "#FFFFFF")
@@ -439,10 +440,8 @@ ApplicationWindow {
         visible: window.searchText.length === 0
             || label.toLowerCase().indexOf(window.searchText.toLowerCase()) >= 0
         background: Rectangle {
-            // M3's drawer items are full-round pills that carry selection in
-            // secondaryContainer; the macOS form uses a blue rounded row.
-            // Launch-only rows stay completely inert.
-            radius: window.materialForm ? height / 2 : 6
+            // The tonal drawer uses its own selection container.
+            radius: window.materialForm ? height / 2 : 10
             border.width: parent.activeFocus ? 2 : 0
             border.color: theme.accent
             color: parent.launchOnly ? "transparent"
@@ -511,20 +510,32 @@ ApplicationWindow {
         Item {
             id: planes
             anchors.fill: parent
-        Rectangle {
-            id: sidebarPlane
-            objectName: "settingsSidebarPlane"
-            width: sidebar.width
-            height: parent.height
-            color: theme.sidebar
-            opacity: window.liquidEnabled ? 0.98 : 1
-        }
-        Rectangle {
-            x: sidebar.width
-            width: parent.width - x
-            height: parent.height
-            color: theme.contentSurface
-        }
+
+            Rectangle {
+                anchors.fill: parent
+                visible: window.liquidEnabled
+                gradient: Gradient {
+                    orientation: Gradient.Horizontal
+                    GradientStop { position: 0; color: theme.dark ? "#101426" : "#f4e8df" }
+                    GradientStop { position: 0.28; color: theme.dark ? "#29324b" : "#f8efe8" }
+                    GradientStop { position: 1; color: theme.contentSurface }
+                }
+            }
+            Rectangle {
+                id: sidebarPlane
+                objectName: "settingsSidebarPlane"
+                width: sidebar.width
+                height: parent.height
+                color: theme.sidebar
+                visible: !window.liquidEnabled
+            }
+            Rectangle {
+                x: sidebar.width
+                width: parent.width - x
+                height: parent.height
+                color: theme.contentSurface
+                visible: !window.liquidEnabled
+            }
         }
         Demo.LiquidBackdrop {
             id: sidebarBackdrop
@@ -539,6 +550,19 @@ ApplicationWindow {
             width: 214
             height: parent.height
             color: "transparent"
+
+            Demo.LiquidPanelSurface {
+                anchors.fill: parent
+                anchors.margins: 5
+                visible: window.liquidEnabled
+                backdrop: sidebarBackdrop
+                cornerRadius: 20
+                tintColor: theme.sidebar
+                tintStrength: 0.46
+                refractionStrength: 5
+                highlightStrength: 0.28
+                shadowEnabled: false
+            }
 
             Text {
                 objectName: "settingsSidebarTitle"

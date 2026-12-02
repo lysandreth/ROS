@@ -544,6 +544,7 @@ QtObject {
     readonly property QtObject glass: QtObject {
         readonly property color tint: tokens.isDarkTheme ? "#151a31" : "#f4eee9"
         readonly property real chromeTintOpacity: tokens.surface.usesBackdrop ? 0.26 : 0
+        readonly property real panelTintOpacity: tokens.surface.usesBackdrop ? 0.16 : 0
         readonly property real dockBlur: AppearanceConfigService.effectiveDockBlur
         readonly property real dockLiquid: AppearanceConfigService.effectiveDockLiquid
         readonly property real barBlur: AppearanceConfigService.effectiveBarBlur
