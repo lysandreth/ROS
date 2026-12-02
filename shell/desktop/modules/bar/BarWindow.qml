@@ -127,6 +127,8 @@ PanelWindow {
             // Dock's dockWrapper anchor) instead of staying pinned at y=0.
             blurAnchor: barWrapper
             materialOpacity: StartupReveal.barProgress
+            tintColor: AppearanceTokens.glass.tint
+            tintOpacity: AppearanceTokens.bar.macStyle ? 0 : AppearanceTokens.glass.chromeTintOpacity
             scrimEnabled: AppearanceTokens.surface.usesBackdrop && !root.transparentMode
             scrimLevel: "transparent"
             // BarWindow keeps its established tonal layer0 paint below. This

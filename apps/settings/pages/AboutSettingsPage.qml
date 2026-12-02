@@ -9,8 +9,8 @@ import "../components" as Controls
 ColumnLayout {
     id: page
     required property var colors
-    readonly property string repositoryUrl: "https://github.com/NextKde/NextKde"
-    readonly property string websiteUrl: "https://nextkde.github.io/.github/"
+    readonly property string repositoryUrl: "https://github.com/theezcations-sys/ROS"
+    readonly property string upstreamUrl: "https://github.com/NextKde/NextKde"
     readonly property string submissionUrl: "https://github.com/NextKde/appCatalog"
         + (I18n.language === "zh-CN" ? "/blob/main/README.zh-CN.md"
            : I18n.language === "pt-BR" ? "/blob/main/README.pt-BR.md" : "#submit-an-application")
@@ -282,15 +282,14 @@ ColumnLayout {
             Layout.alignment: Qt.AlignHCenter
             Layout.preferredWidth: 72
             Layout.preferredHeight: 72
-            source: page.colors.dark ? Qt.resolvedUrl("../icons/nextkde-logo-dark.svg")
-                : Qt.resolvedUrl("../icons/nextkde-logo.svg")
+            source: Qt.resolvedUrl("../icons/ros-logo.svg")
             sourceSize: Qt.size(144, 144)
             fillMode: Image.PreserveAspectFit
             Accessible.ignored: true
         }
         Text {
             Layout.alignment: Qt.AlignHCenter
-            text: "NextKDE"
+            text: "ROS"
             color: page.colors.primaryText
             font.pixelSize: 18
             font.weight: Font.DemiBold
@@ -320,16 +319,15 @@ ColumnLayout {
 
     Section {
         LinkRow {
-            objectName: "about-website"
-            title: I18n.tr("Official website")
-            description: page.websiteUrl
-            url: page.websiteUrl
-            enabled: url.length > 0
+            objectName: "about-upstream"
+            title: I18n.tr("Upstream project")
+            description: "NextKde/NextKde"
+            url: page.upstreamUrl
         }
         LinkRow {
             objectName: "about-repository"
             title: I18n.tr("GitHub repository")
-            description: "NextKde/NextKde"
+            description: "theezcations-sys/ROS"
             url: page.repositoryUrl
         }
     }
@@ -588,7 +586,7 @@ ColumnLayout {
         }
         LinkRow {
             title: I18n.tr("View all contributors on GitHub")
-            url: page.repositoryUrl + "/graphs/contributors"
+            url: page.upstreamUrl + "/graphs/contributors"
         }
     }
 

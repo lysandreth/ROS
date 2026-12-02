@@ -112,7 +112,7 @@ ColumnLayout {
     }
 
     readonly property var notification: notificationState()
-    readonly property var rows: [statusRow("K", "#0a84ff", "KOS Shell", !!snapshot.shellReady, I18n.tr("Running"), I18n.tr("Settings page and Quickshell IPC channel")), statusRow("↔", "#5ac8fa", I18n.tr("Platform bridge"), !!snapshot.platformConnected, I18n.tr("Connected"), I18n.tr("Windows, network, audio and system actions")), statusRow("D", "#34c759", I18n.tr("Data service"), !!snapshot.dataConnected, I18n.tr("Connected"), I18n.tr("System metrics, activity records and desktop files")), statusRow("▦", "#af52de", I18n.tr("Desktop widgets"), !!snapshot.desktopWidgetsVisible, I18n.tr("Shown"), snapshot.desktopFilesReady ? I18n.tr("Clock, weather, resource cards and desktop files are ready") : I18n.tr("Widget layer shown; desktop files still syncing")),
+    readonly property var rows: [statusRow("R", "#9375ea", "ROS Desktop", !!snapshot.shellReady, I18n.tr("Running"), I18n.tr("Settings page and Quickshell IPC channel")), statusRow("↔", "#5ac8fa", I18n.tr("Platform bridge"), !!snapshot.platformConnected, I18n.tr("Connected"), I18n.tr("Windows, network, audio and system actions")), statusRow("D", "#34c759", I18n.tr("Data service"), !!snapshot.dataConnected, I18n.tr("Connected"), I18n.tr("System metrics, activity records and desktop files")), statusRow("▦", "#af52de", I18n.tr("Desktop widgets"), !!snapshot.desktopWidgetsVisible, I18n.tr("Shown"), snapshot.desktopFilesReady ? I18n.tr("Clock, weather, resource cards and desktop files are ready") : I18n.tr("Widget layer shown; desktop files still syncing")),
         {
             icon: "N",
             tint: "#ff9500",
@@ -175,7 +175,7 @@ ColumnLayout {
                 materialForm: true
                 implicitHeight: 24
                 cornerRadius: 6
-                onClicked: Qt.openUrlExternally("https://github.com/NextKde/NextKde/blob/main/docs/GettingStarted"
+                onClicked: Qt.openUrlExternally("https://github.com/theezcations-sys/ROS/blob/dev/docs/GettingStarted"
                     + (I18n.language === "zh-CN" ? ".zh-CN.md" : ".md"))
             }
         }
@@ -184,11 +184,11 @@ ColumnLayout {
             objectName: "kwinAbiRebuildStep"
             visible: integrationPage.snapshot.kwinAbiMismatch === true && integrationPage.kwinAbiExpanded
             title: "↳ " + I18n.tr("Rebuild and reinstall KWin plugins")
-            description: I18n.tr("Run ./tools/kosctl install in your NextKde checkout (ensure KWin development packages match the new KWin version), then log out and log back in.")
+            description: I18n.tr("Run ./tools/kosctl install in your ROS checkout (ensure KWin development packages match the new KWin version), then log out and log back in.")
         }
 
         Demo.SettingsItem {
-            title: I18n.tr("Enable NextKde Input Method Popups")
+            title: I18n.tr("Enable ROS Input Method Popups")
             description: integrationPage.snapshot.inputMethodError
                 ? I18n.tr("Input method activation failed") + ": " + I18n.tr(integrationPage.snapshot.inputMethodError)
                 : integrationPage.snapshot.inputMethodChanging ? I18n.tr("Reloading input method…")
@@ -222,7 +222,7 @@ ColumnLayout {
                 materialForm: true
                 implicitHeight: 24
                 cornerRadius: 6
-                onClicked: Qt.openUrlExternally("https://github.com/NextKde/NextKde/blob/main/docs/InputMethodIntegration"
+                onClicked: Qt.openUrlExternally("https://github.com/theezcations-sys/ROS/blob/dev/docs/InputMethodIntegration"
                     + (I18n.language === "zh-CN" ? ".zh-CN.md" : ".md"))
             }
         }
@@ -242,14 +242,14 @@ ColumnLayout {
         Demo.SettingsItem {
             visible: integrationPage.inputMethodExpanded
             title: "↳ " + I18n.tr("Firefox & Native Desktop Apps")
-            description: I18n.tr("Enable NextKde popups once. Existing Fcitx Qt/GTK modules and native Wayland input use the same candidate panel.")
+            description: I18n.tr("Enable ROS popups once. Existing Fcitx Qt/GTK modules and native Wayland input use the same candidate panel.")
         }
     }
     Demo.SettingsGroup {
         title: I18n.tr("Candidate appearance")
         backgroundColor: colors.card
         Demo.SettingsItem {
-            description: I18n.tr("Applies to NextKde candidate popups only. Your Fcitx configuration stays unchanged.")
+            description: I18n.tr("Applies to ROS candidate popups only. Your Fcitx configuration stays unchanged.")
         }
         Demo.SettingsItem {
             title: I18n.tr("Candidate material")

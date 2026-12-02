@@ -3,9 +3,8 @@
 // The desktop Shell builds every window on one GUI thread, and that thread is
 // busy for the whole time the login screen is up. Anything animated from
 // inside it stands still exactly when it matters, so the spinner lives here
-// instead: this config owns nothing but a background with three dots, and its
-// event loop has nothing else to do. The background is the appearance's black
-// (dark) or white (light) surface, or the picture chosen in Settings → Theme →
+// instead: this config draws the ROS logo and loading indicator. The background
+// is a light or dark gradient, or the picture chosen in Settings → Theme →
 // Desktop arrival. Started by kos-shell.service in parallel with the Shell,
 // stopped by StartupSplash.qml once the arrival animation begins.
 import QtQuick
@@ -23,8 +22,7 @@ ShellRoot {
     // The desktop's dark/light decision is a KOS appearance rule, not just the
     // KDE palette: the glass styles stay dark unless they opt into following
     // the appearance mode. Read the persisted settings so the splash matches
-    // whatever the desktop will draw after the handover; fall back to the KDE
-    // palette on a machine that has never saved settings.
+    // the selected appearance and starts dark on a fresh installation.
     SystemPalette {
         id: palette
         colorGroup: SystemPalette.Active
@@ -38,7 +36,7 @@ ShellRoot {
             : String(Quickshell.env("HOME") || "") + "/.local/state"
         return base + "/quickshell/kos/appearance/config.json"
     }
-    property bool dark: paletteDark
+    property bool dark: true
 
     // The picture chosen in Settings → Theme → Desktop arrival. This process
     // starts before the desktop's appearance service exists, so it reads the
@@ -70,7 +68,7 @@ ShellRoot {
             splashBackgroundMode = background.mode
             splashBackgroundImage = background.image
         } catch (_) {
-            // Keep the palette-derived value.
+            // Keep the default dark surface.
         }
     }
 
@@ -100,7 +98,10 @@ ShellRoot {
 
             Rectangle {
                 anchors.fill: parent
-                color: root.dark ? "#000000" : "#ffffff"
+                gradient: Gradient {
+                    GradientStop { position: 0; color: root.dark ? "#080c18" : "#f6f7ff" }
+                    GradientStop { position: 1; color: root.dark ? "#201739" : "#e8e2f9" }
+                }
             }
             // The chosen picture, dimmed so the spinner and the signature keep
             // their contrast on any photo. A 60% black scrim keeps white ink
@@ -138,6 +139,7 @@ ShellRoot {
             }
             Item {
                 anchors.centerIn: parent
+                anchors.verticalCenterOffset: 69
                 width: 44
                 height: 44
                 RotationAnimation on rotation {
@@ -153,7 +155,7 @@ ShellRoot {
                         width: 9
                         height: 9
                         radius: 4.5
-                        color: splashSurface.lightInk ? "#ffffff" : "#000000"
+                        color: splashSurface.lightInk ? "#c7b7ff" : "#513a92"
                         opacity: [1, 0.6, 0.25][index]
                         x: 22 - width / 2
                             + Math.cos((index * 120 - 90) * Math.PI / 180) * 14
@@ -162,36 +164,26 @@ ShellRoot {
                     }
                 }
             }
-            // Brand lockup in the corner, laid out like Plasma's splash: the
-            // text, then the mark, anchored to the bottom-right. Plasma themes
-            // measure this in grid units (one for the margin, two for the mark)
-            // and use the system font for the text; derive the same unit from
-            // the default font so the sizes stay proportional to the session's
-            // font settings. The logo loads from the same light/dark asset pair
-            // the About page uses. Decoration only: the spinner stays the one
-            // moving element so the splash remains cheap on software renderers.
-            TextMetrics {
-                id: units
-                text: "M"
-            }
-            Row {
-                anchors.right: parent.right
-                anchors.bottom: parent.bottom
-                anchors.margins: units.boundingRect.height
-                spacing: Math.max(2, Math.floor(units.boundingRect.height / 2))
-                Text {
-                    anchors.verticalCenter: parent.verticalCenter
-                    text: "by NextKDE"
-                    color: splashSurface.lightInk ? "#ffffff" : "#232629"
-                }
+            Column {
+                anchors.centerIn: parent
+                anchors.verticalCenterOffset: -20
+                spacing: 12
+
                 Image {
-                    width: units.boundingRect.height * 2
-                    height: units.boundingRect.height * 2
-                    source: splashSurface.lightInk ? "nextkde-logo-dark.svg" : "nextkde-logo.svg"
-                    sourceSize: Qt.size(units.boundingRect.height * 4,
-                        units.boundingRect.height * 4)
+                    anchors.horizontalCenter: parent.horizontalCenter
+                    width: 72
+                    height: 72
+                    source: "ros-logo.svg"
+                    sourceSize: Qt.size(144, 144)
                     fillMode: Image.PreserveAspectFit
-                    smooth: true
+                }
+                Text {
+                    anchors.horizontalCenter: parent.horizontalCenter
+                    text: "ROS"
+                    color: splashSurface.lightInk ? "#f3efff" : "#201739"
+                    font.pixelSize: 20
+                    font.weight: Font.DemiBold
+                    font.letterSpacing: 3
                 }
             }
         }

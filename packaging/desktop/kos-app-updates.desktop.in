@@ -1,8 +1,8 @@
 [Desktop Entry]
 Type=Application
-Name=NextKde application updates
-Name[zh_CN]=NextKde 应用更新检查
-Name[pt_BR]=Atualizações de aplicativos do NextKde
+Name=ROS application updates
+Name[zh_CN]=ROS 应用更新检查
+Name[pt_BR]=Atualizações de aplicativos do ROS
 Exec=@CMAKE_INSTALL_PREFIX@/bin/kos-app-update-agent
 TryExec=@CMAKE_INSTALL_PREFIX@/bin/kos-app-update-agent
 NoDisplay=true

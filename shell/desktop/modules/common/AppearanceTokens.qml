@@ -4,7 +4,7 @@ import "../../../Kos/Ui"
 
 // Semantic shell-shape values. Consumers should depend on these roles instead
 // of branching on shellStyle themselves. Values describe geometry and motion;
-// color continues to come from the active system palette and semantic roles.
+// semantic colours draw from the configured appearance and palette.
 QtObject {
     id: tokens
 
@@ -542,6 +542,8 @@ QtObject {
     }
 
     readonly property QtObject glass: QtObject {
+        readonly property color tint: tokens.isDarkTheme ? "#171d39" : "#e9e4fb"
+        readonly property real chromeTintOpacity: tokens.surface.usesBackdrop ? 0.26 : 0
         readonly property real dockBlur: AppearanceConfigService.effectiveDockBlur
         readonly property real dockLiquid: AppearanceConfigService.effectiveDockLiquid
         readonly property real barBlur: AppearanceConfigService.effectiveBarBlur

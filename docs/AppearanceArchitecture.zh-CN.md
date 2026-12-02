@@ -58,8 +58,8 @@ Shell 图案在 `BundledIcons` 用稳定名称登记，通过 `BundledIcon` 或�
 应用图标、媒体封面、文件缩略图各有契约。Dock 回收站等系统主题例外经 `SystemIconResolver` 集中候选和内置回退。
 
 登录启动画面是上述图标注册与 token 规则的明确例外：它先于桌面树运行，不加载 `BundledIcons` 或 `AppearanceTokens`，
-而是直接加载 `shell/splash/nextkde-logo.svg` / `nextkde-logo-dark.svg`，并使用 `shell/splash/shell.qml` 中固定的明暗墨色。
-两枚 SVG 需与 `apps/settings/icons`、`docs/images` 中的副本同步。
+而是直接加载 `shell/splash/ros-logo.svg`，并使用 `shell/splash/shell.qml` 中固定的明暗配色。
+标志需与 `apps/settings/icons/` 中的副本同步。
 
 托盘身份在 `modules/bar/TrayIdentity.mjs` 解析：应用明确提供的提示标题、标题与专用 ID 优先于
 按共享生成 ID 缓存的 daemon 回退名。两个匿名项共用 ID 时保持未解析；托盘增删会清空缓存并丢弃

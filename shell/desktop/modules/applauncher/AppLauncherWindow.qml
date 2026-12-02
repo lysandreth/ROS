@@ -489,7 +489,7 @@ PanelWindow {
             summary: summary,
             body: "",
             icon: "",
-            appName: "NextKDE",
+            appName: "ROS",
             urgency: "normal"
         }, function(response) {
             if (!response?.ok)
@@ -1363,6 +1363,8 @@ PanelWindow {
                     blurSigma: tonal ? -1 : Math.max(6,
                         18 * AppearanceConfigService.effectiveLauncherBlur,
                         20 * root.folderBlurProgress)
+                    tintColor: AppearanceTokens.glass.tint
+                    tintOpacity: AppearanceTokens.glass.chromeTintOpacity
                     scrimEnabled: AppearanceTokens.surface.usesBackdrop
                     // Adaptive tint, one preset above the Dock's subtle level.
                     scrimLevel: "transparent"

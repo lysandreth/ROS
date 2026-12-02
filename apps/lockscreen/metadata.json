@@ -7,14 +7,14 @@
             }
         ],
         "Category": "Global Themes (Plasma 6)",
-        "Description": "KOS lock screen: an iPadOS-flavoured passcode lock drawn by kscreenlocker",
-        "Description[zh_CN]": "KOS 锁屏：由 kscreenlocker 渲染的 iPadOS 风格密码锁屏",
-        "Description[pt_BR]": "Tela de bloqueio do KOS: bloqueio por senha no estilo iPadOS desenhado pelo kscreenlocker",
+        "Description": "ROS lock screen with passcode entry",
+        "Description[zh_CN]": "ROS 密码锁屏",
+        "Description[pt_BR]": "Tela de bloqueio do ROS com senha",
         "Id": "org.kos.desktop",
         "License": "GPL-2.0-or-later",
-        "Name": "KOS Lock Screen",
-        "Name[zh_CN]": "KOS 锁屏",
-        "Name[pt_BR]": "Tela de bloqueio do KOS",
+        "Name": "ROS Lock Screen",
+        "Name[zh_CN]": "ROS 锁屏",
+        "Name[pt_BR]": "Tela de bloqueio do ROS",
         "ServiceTypes": [
             "Plasma/LookAndFeel"
         ]

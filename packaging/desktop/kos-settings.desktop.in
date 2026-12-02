@@ -1,7 +1,7 @@
 [Desktop Entry]
 Type=Application
-Name=Quickshell Settings
-Comment=Configure the Quickshell desktop environment
+Name=ROS Settings
+Comment=Configure the ROS desktop
 Icon=preferences-system
 Categories=Settings;DesktopSettings;Qt;
 # Packaging replaces this command with the installed Settings launcher.

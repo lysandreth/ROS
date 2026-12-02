@@ -309,6 +309,8 @@ PanelWindow {
             // (non-glass) surface never draws a compositor scrim it was not
             // asked for. The dock keeps its see-through character, so it takes
             // the subtlest scrim level.
+            tintColor: AppearanceTokens.glass.tint
+            tintOpacity: AppearanceTokens.glass.chromeTintOpacity
             scrimEnabled: AppearanceTokens.surface.usesBackdrop
             scrimLevel: "subtle"
             // The card fills a positioned wrapper, so its own x/y read 0; anchor

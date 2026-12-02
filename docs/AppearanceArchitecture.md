@@ -78,9 +78,8 @@ the Dock trash icon resolve through `SystemIconResolver`, with centralized candi
 
 The login splash is the documented exception to the registry and token rules above: it runs before
 the desktop tree and does not load `BundledIcons` or `AppearanceTokens`. It loads
-`shell/splash/nextkde-logo.svg` and `shell/splash/nextkde-logo-dark.svg` directly and uses the
-fixed light/dark inks in `shell/splash/shell.qml`. Keep the two SVGs in sync with the copies in
-`apps/settings/icons` and `docs/images`.
+`shell/splash/ros-logo.svg` directly and uses fixed light and dark colours in
+`shell/splash/shell.qml`. Keep the logo in sync with the copy in `apps/settings/icons/`.
 
 Tray identity resolution lives in `modules/bar/TrayIdentity.mjs`: explicit tooltip/title
 labels and app-specific IDs win over daemon fallback names keyed by a shared generated ID.

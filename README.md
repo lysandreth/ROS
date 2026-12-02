@@ -1,14 +1,11 @@
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/images/nextkde-logo-dark.svg">
-    <img src="docs/images/nextkde-logo.svg" width="80" height="80" alt="NextKDE logo">
-  </picture>
+  <img src="shell/splash/ros-logo.svg" width="80" height="80" alt="ROS logo">
 </p>
 
-<h1 align="center">NextKDE</h1>
+<h1 align="center">ROS</h1>
 
 <p align="center"><strong>A Quickshell desktop for KDE Plasma.</strong><br>
-Liquid glass, a floating dock, and a workspace you can make your own.</p>
+Floating glass panels, a searchable app launcher, and a navy and violet palette.</p>
 
 <p align="center">
   <a href="#get-started">Get started</a> ·
@@ -25,11 +22,9 @@ Liquid glass, a floating dock, and a workspace you can make your own.</p>
 
 <p align="center"><code>Plasma 6 / Wayland</code> &nbsp; <code>Quickshell 0.3.x</code> &nbsp; <code>Qt 6</code></p>
 
-![NextKDE desktop with the top bar, floating dock, desktop widgets, and appearance settings](docs/images/desktop.png)
+ROS is based on [NextKde/NextKde](https://github.com/NextKde/NextKde). Development takes place on the [`dev` branch](https://github.com/theezcations-sys/ROS/tree/dev).
 
-<p align="center"><sub>The NextKDE desktop · macOS appearance · Theme settings</sub></p>
-
-NextKDE's desktop experience extends to a growing family of companion apps:
+ROS supports the upstream companion apps:
 Calendar (including tasks), Weather and Calculator are available as optional apps, while
 [KMusic](https://github.com/NextKde/NkMusic) brings music into the mix. Mail and
 File Manager are planned for the future.
@@ -40,7 +35,7 @@ File Manager are planned for the future.
 
 ## The desktop
 
-NextKDE's **KOS Desktop Shell** brings the bar, dock, launcher, search,
+**ROS Desktop** brings the bar, dock, launcher, search,
 notifications, and settings together on KDE Plasma 6 Wayland. It works with
 KWin, NetworkManager, PipeWire, BlueZ, and systemd.
 
@@ -48,7 +43,7 @@ KWin, NetworkManager, PipeWire, BlueZ, and systemd.
 | :--- | :--- | :--- |
 | Clock, weather, calendar, system metrics, app usage, and media widgets. | A floating dock, window previews, app search, and a fullscreen launcher. | Liquid glass, soft-light and frosted materials, or a tonal Material Design interface. |
 
-- **Top bar & system menu** — app menus, system status, and the NextKDE logo menu for settings and session actions.
+- **Top bar & system menu** — app menus, system status, and the ROS system menu for settings and session actions.
 - **Control center** — Wi-Fi, Bluetooth, volume, brightness, screenshots, and Do Not Disturb.
 - **Desktop files** — open, rename, copy, move, delete, and choose an application.
 - **Settings & motion** — configure the bar, dock, launcher, shortcuts, window decoration, and animations.

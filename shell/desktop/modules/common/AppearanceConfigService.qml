@@ -167,7 +167,7 @@ QtObject {
     property bool spatialServiceEnabled: false
     property bool barIntegratedWithDock: false
     property string barVisibilityMode: "always" // "always" | "smart" | "persistent"
-    property string barLayoutMode: "transparent" // "full" | "floating" | "transparent"
+    property string barLayoutMode: "floating" // "full" | "floating" | "transparent"
     // The Bar's macOS-style ground. `barMacStyle` is the style choice -- off is
     // the default Bar, outlines and all. With it on the Bar publishes its
     // backdrop blur region even in the transparent layout, and paints a
