@@ -1,11 +1,11 @@
 <p align="center">
-  <img src="shell/splash/ros-logo.svg" width="80" height="80" alt="ROS logo">
+  <img src="shell/splash/los-logo.svg" width="80" height="80" alt="LOS logo">
 </p>
 
-<h1 align="center">ROS</h1>
+<h1 align="center">LOS</h1>
 
 <p align="center"><strong>A Quickshell desktop for KDE Plasma.</strong><br>
-Floating glass panels, a searchable app launcher, and a navy and violet palette.</p>
+Floating glass panels, a searchable app launcher, and a midnight navy palette with tangerine accents.</p>
 
 <p align="center">
   <a href="#get-started">Get started</a> ·
@@ -22,9 +22,9 @@ Floating glass panels, a searchable app launcher, and a navy and violet palette.
 
 <p align="center"><code>Plasma 6 / Wayland</code> &nbsp; <code>Quickshell 0.3.x</code> &nbsp; <code>Qt 6</code></p>
 
-ROS is based on [NextKde/NextKde](https://github.com/NextKde/NextKde). Development takes place on the [`dev` branch](https://github.com/theezcations-sys/ROS/tree/dev).
+LOS is based on [NextKde/NextKde](https://github.com/NextKde/NextKde). Development takes place on the [`dev` branch](https://github.com/theezcations-sys/ROS/tree/dev).
 
-ROS supports the upstream companion apps:
+LOS supports the upstream companion apps:
 Calendar (including tasks), Weather and Calculator are available as optional apps, while
 [KMusic](https://github.com/NextKde/NkMusic) brings music into the mix. Mail and
 File Manager are planned for the future.
@@ -35,7 +35,7 @@ File Manager are planned for the future.
 
 ## The desktop
 
-**ROS Desktop** brings the bar, dock, launcher, search,
+**LOS Desktop** brings the bar, dock, launcher, search,
 notifications, and settings together on KDE Plasma 6 Wayland. It works with
 KWin, NetworkManager, PipeWire, BlueZ, and systemd.
 
@@ -43,7 +43,7 @@ KWin, NetworkManager, PipeWire, BlueZ, and systemd.
 | :--- | :--- | :--- |
 | Clock, weather, calendar, system metrics, app usage, and media widgets. | A floating dock, window previews, app search, and a fullscreen launcher. | Liquid glass, soft-light and frosted materials, or a tonal Material Design interface. |
 
-- **Top bar & system menu** — app menus, system status, and the ROS system menu for settings and session actions.
+- **Top bar & system menu** — app menus, system status, and the LOS system menu for settings and session actions.
 - **Control center** — Wi-Fi, Bluetooth, volume, brightness, screenshots, and Do Not Disturb.
 - **Desktop files** — open, rename, copy, move, delete, and choose an application.
 - **Settings & motion** — configure the bar, dock, launcher, shortcuts, window decoration, and animations.

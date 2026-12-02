@@ -25,7 +25,7 @@ QtObject {
     readonly property color darkFg: Qt.rgba(0.985, 0.990, 1.000, 1.0)
     readonly property color darkSecondaryFg: Qt.rgba(0.985, 0.990, 1.000, 0.82)
     readonly property color darkTertiaryFg: Qt.rgba(0.985, 0.990, 1.000, 0.62)
-    readonly property color darkAccent: Qt.rgba(0.20, 0.60, 1.0, 1.0)
+    readonly property color darkAccent: "#ff925f"
     readonly property color darkDivider: Qt.rgba(1.0, 1.0, 1.0, 0.18)
     readonly property color darkTooltipBg: Qt.rgba(0.18, 0.18, 0.20, 0.95)
     readonly property color darkIndicator: Qt.rgba(0.985, 0.990, 1.000, 0.90)
@@ -39,7 +39,7 @@ QtObject {
     readonly property color lightFg: Qt.rgba(0.055, 0.065, 0.085, 1.0)
     readonly property color lightSecondaryFg: Qt.rgba(0.055, 0.065, 0.085, 0.72)
     readonly property color lightTertiaryFg: Qt.rgba(0.055, 0.065, 0.085, 0.62)
-    readonly property color lightAccent: Qt.rgba(0.0, 0.50, 0.90, 1.0)
+    readonly property color lightAccent: "#a13c18"
     readonly property color lightDivider: Qt.rgba(0.055, 0.065, 0.085, 0.16)
     readonly property color lightTooltipBg: Qt.rgba(0.92, 0.92, 0.94, 0.95)
     readonly property color lightIndicator: Qt.rgba(0.055, 0.065, 0.085, 0.85)

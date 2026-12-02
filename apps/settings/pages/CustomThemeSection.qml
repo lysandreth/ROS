@@ -172,9 +172,9 @@ ColumnLayout {
         // theme's do.
         Demo.SettingsItem {
             objectName: "customThemePreserveEffects"
-            title: I18n.tr("Preserve ROS built-in effects")
+            title: I18n.tr("Preserve LOS built-in effects")
             description: I18n.tr(
-                "Window buttons and glass effects stay ROS's; turn off to let a global theme override them.")
+                "Window buttons and glass effects stay LOS's; turn off to let a global theme override them.")
             separator: false
             Controls.SettingsSwitch {
                 objectName: "customThemePreserveEffectsSwitch"

@@ -64,10 +64,10 @@ ColumnLayout {
     readonly property var styles: [
         {
             id: "macos",
-            name: "ROS Glass",
+            name: "LOS Glass",
             feature: "LIQUID GLASS",
             description: I18n.tr("Floating Dock, translucent top bar and softer large-radius components"),
-            accent: "#9375ea"
+            accent: "#ff7844"
         },
         {
             id: "material",

@@ -3,7 +3,7 @@
 // The desktop Shell builds every window on one GUI thread, and that thread is
 // busy for the whole time the login screen is up. Anything animated from
 // inside it stands still exactly when it matters, so the spinner lives here
-// instead: this config draws the ROS logo and loading indicator. The background
+// instead: this config draws the LOS logo and loading indicator. The background
 // is a light or dark gradient, or the picture chosen in Settings → Theme →
 // Desktop arrival. Started by kos-shell.service in parallel with the Shell,
 // stopped by StartupSplash.qml once the arrival animation begins.
@@ -99,8 +99,8 @@ ShellRoot {
             Rectangle {
                 anchors.fill: parent
                 gradient: Gradient {
-                    GradientStop { position: 0; color: root.dark ? "#080c18" : "#f6f7ff" }
-                    GradientStop { position: 1; color: root.dark ? "#201739" : "#e8e2f9" }
+                    GradientStop { position: 0; color: root.dark ? "#141727" : "#fffaf6" }
+                    GradientStop { position: 1; color: root.dark ? "#1d2137" : "#f4e6dd" }
                 }
             }
             // The chosen picture, dimmed so the spinner and the signature keep
@@ -155,7 +155,7 @@ ShellRoot {
                         width: 9
                         height: 9
                         radius: 4.5
-                        color: splashSurface.lightInk ? "#c7b7ff" : "#513a92"
+                        color: splashSurface.lightInk ? "#ff7844" : "#a13c18"
                         opacity: [1, 0.6, 0.25][index]
                         x: 22 - width / 2
                             + Math.cos((index * 120 - 90) * Math.PI / 180) * 14
@@ -171,16 +171,16 @@ ShellRoot {
 
                 Image {
                     anchors.horizontalCenter: parent.horizontalCenter
-                    width: 72
-                    height: 72
-                    source: "ros-logo.svg"
-                    sourceSize: Qt.size(144, 144)
+                    width: 88
+                    height: 88
+                    source: "los-logo.svg"
+                    sourceSize: Qt.size(176, 176)
                     fillMode: Image.PreserveAspectFit
                 }
                 Text {
                     anchors.horizontalCenter: parent.horizontalCenter
-                    text: "ROS"
-                    color: splashSurface.lightInk ? "#f3efff" : "#201739"
+                    text: "LOS"
+                    color: splashSurface.lightInk ? "#f9f3ef" : "#141727"
                     font.pixelSize: 20
                     font.weight: Font.DemiBold
                     font.letterSpacing: 3

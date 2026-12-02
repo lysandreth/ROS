@@ -78,7 +78,7 @@ the Dock trash icon resolve through `SystemIconResolver`, with centralized candi
 
 The login splash is the documented exception to the registry and token rules above: it runs before
 the desktop tree and does not load `BundledIcons` or `AppearanceTokens`. It loads
-`shell/splash/ros-logo.svg` directly and uses fixed light and dark colours in
+`shell/splash/los-logo.svg` directly and uses fixed light and dark colours in
 `shell/splash/shell.qml`. Keep the logo in sync with the copy in `apps/settings/icons/`.
 
 Tray identity resolution lives in `modules/bar/TrayIdentity.mjs`: explicit tooltip/title

@@ -86,7 +86,7 @@ export const icons = Object.freeze({
     "bar.menuOverflow": "chevron_right_2",
     "bar.notifications": "bell",
     "bar.settings": "status-settings",
-    "bar.systemMenu": "ros-mark",
+    "bar.systemMenu": "los-mark",
 
     // battery
     "battery.charging": "bolt_fill",

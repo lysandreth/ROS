@@ -282,14 +282,14 @@ ColumnLayout {
             Layout.alignment: Qt.AlignHCenter
             Layout.preferredWidth: 72
             Layout.preferredHeight: 72
-            source: Qt.resolvedUrl("../icons/ros-logo.svg")
+            source: Qt.resolvedUrl("../icons/los-logo.svg")
             sourceSize: Qt.size(144, 144)
             fillMode: Image.PreserveAspectFit
             Accessible.ignored: true
         }
         Text {
             Layout.alignment: Qt.AlignHCenter
-            text: "ROS"
+            text: "LOS"
             color: page.colors.primaryText
             font.pixelSize: 18
             font.weight: Font.DemiBold

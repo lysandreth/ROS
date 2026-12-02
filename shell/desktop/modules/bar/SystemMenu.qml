@@ -67,7 +67,8 @@ Item {
         anchors.centerIn: parent
         name: "bar.systemMenu"
         size: root.size
-        color: root.color
+        // Follow the bar's contrast decision, including wallpaper-driven light plates.
+        color: root.color.r > 0.5 ? "#ff7844" : ThemeService.lightAccent
         outlined: !AppearanceTokens.bar.macStyle
     }
 

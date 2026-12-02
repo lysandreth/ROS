@@ -16,7 +16,7 @@ void TaskNotifications::send(const QString& summary, const QString& body)
     auto message = QDBusMessage::createMethodCall(QStringLiteral("org.freedesktop.Notifications"),
         QStringLiteral("/org/freedesktop/Notifications"),
         QStringLiteral("org.freedesktop.Notifications"), QStringLiteral("Notify"));
-    message.setArguments({QStringLiteral("ROS Settings"), uint(0), QStringLiteral("system-software-install"),
+    message.setArguments({QStringLiteral("LOS Settings"), uint(0), QStringLiteral("system-software-install"),
         summary, body.toHtmlEscaped(), QStringList{},
         QVariantMap{{QStringLiteral("desktop-entry"), QStringLiteral("kos-settings")}}, -1});
     auto* watcher = new QDBusPendingCallWatcher(QDBusConnection::sessionBus().asyncCall(message, 5000), this);
@@ -50,7 +50,7 @@ void TaskNotifications::sendUpdates(int count)
     const auto body = chinese ? QString("%1 个应用有更新，点击查看。").arg(count)
         : portuguese ? QString("%1 aplicativo(s) com atualizações. Clique para ver.").arg(count)
         : QString("%1 application(s) have updates. Click to review.").arg(count);
-    message.setArguments({QString("ROS"), m_updateNotification, QString("system-software-update"), title, body,
+    message.setArguments({QString("LOS"), m_updateNotification, QString("system-software-update"), title, body,
         QStringList{"default", chinese ? "查看更新" : portuguese ? "Ver atualizações" : "View updates"},
         QVariantMap{{"desktop-entry", "kos-settings"}}, -1});
     auto* watcher = new QDBusPendingCallWatcher(QDBusConnection::sessionBus().asyncCall(message, 5000), this);

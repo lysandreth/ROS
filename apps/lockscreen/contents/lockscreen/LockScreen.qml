@@ -493,7 +493,7 @@ Item {
     // Fallback floor, only visible when the greeter had no wallpaper to offer.
     Rectangle {
         anchors.fill: parent
-        color: "#101014"
+        color: "#141727"
         visible: !root.hasWallpaper
         z: -1
     }

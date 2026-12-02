@@ -1,7 +1,7 @@
 [Desktop Entry]
 Type=Application
-Name=ROS Settings
-Comment=Configure the ROS desktop
+Name=LOS Settings
+Comment=Configure the LOS desktop
 Icon=preferences-system
 Categories=Settings;DesktopSettings;Qt;
 # Packaging replaces this command with the installed Settings launcher.

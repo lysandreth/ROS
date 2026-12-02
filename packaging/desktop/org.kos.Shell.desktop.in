@@ -1,7 +1,7 @@
 [Desktop Entry]
 Type=Application
-Name=ROS Desktop
-Comment=ROS desktop shell and Dock window integration
+Name=LOS Desktop
+Comment=LOS desktop shell and Dock window integration
 Exec=@KOS_SHELL_EXEC@ --no-duplicate -c kos
 Icon=preferences-desktop
 NoDisplay=true

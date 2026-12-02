@@ -1,8 +1,8 @@
 [Desktop Entry]
 Type=Application
-Name=ROS application updates
-Name[zh_CN]=ROS 应用更新检查
-Name[pt_BR]=Atualizações de aplicativos do ROS
+Name=LOS application updates
+Name[zh_CN]=LOS 应用更新检查
+Name[pt_BR]=Atualizações de aplicativos do LOS
 Exec=@CMAKE_INSTALL_PREFIX@/bin/kos-app-update-agent
 TryExec=@CMAKE_INSTALL_PREFIX@/bin/kos-app-update-agent
 NoDisplay=true

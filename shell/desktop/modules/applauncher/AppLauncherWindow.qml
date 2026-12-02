@@ -489,7 +489,7 @@ PanelWindow {
             summary: summary,
             body: "",
             icon: "",
-            appName: "ROS",
+            appName: "LOS",
             urgency: "normal"
         }, function(response) {
             if (!response?.ok)
@@ -1544,7 +1544,7 @@ PanelWindow {
                                         glassColor: AppearanceTokens.surface.pick(AppearanceTokens.colors.layer4, Qt.rgba(1, 1, 1, 0.10))
                                         cornerRadius: AppearanceTokens.surface.pick(AppearanceTokens.shape.medium, height)
                                         outlineColor: AppearanceTokens.surface.pick(AppearanceTokens.colors.outlineVariant, Qt.rgba(1, 1, 1, 0.08))
-                                        focusedOutlineColor: AppearanceTokens.surface.pick(AppearanceTokens.colors.primary, Qt.rgba(1, 1, 1, 0.24))
+                                        focusedOutlineColor: ThemeService.accentColor
                                         textColor: root.launcherForegroundColor
                                         mutedTextColor: Qt.rgba(root.launcherForegroundColor.r,
                                             root.launcherForegroundColor.g,

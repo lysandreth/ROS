@@ -7,14 +7,14 @@
             }
         ],
         "Category": "Global Themes (Plasma 6)",
-        "Description": "ROS lock screen with passcode entry",
-        "Description[zh_CN]": "ROS 密码锁屏",
-        "Description[pt_BR]": "Tela de bloqueio do ROS com senha",
+        "Description": "LOS lock screen with passcode entry",
+        "Description[zh_CN]": "LOS 密码锁屏",
+        "Description[pt_BR]": "Tela de bloqueio do LOS com senha",
         "Id": "org.kos.desktop",
         "License": "GPL-2.0-or-later",
-        "Name": "ROS Lock Screen",
-        "Name[zh_CN]": "ROS 锁屏",
-        "Name[pt_BR]": "Tela de bloqueio do ROS",
+        "Name": "LOS Lock Screen",
+        "Name[zh_CN]": "LOS 锁屏",
+        "Name[pt_BR]": "Tela de bloqueio do LOS",
         "ServiceTypes": [
             "Plasma/LookAndFeel"
         ]

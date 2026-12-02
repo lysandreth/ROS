@@ -15,7 +15,7 @@ clipping paths so Qt SVG preserves the transparent corners. Material navigation
 retains monochrome semantic glyphs. All PNG/ICO exports and rendering checks
 were performed in the dedicated VM; no application was run on the host.
 
-The About page uses `ros-logo.svg`. Keep it in sync with the copy in
+The About page uses `los-logo.svg`. Keep it in sync with the copy in
 `shell/splash/`, which is installed separately for the login splash.
 
 `kde-symbolic.svg` and `kde-symbolic-dark.svg` retain the KDE mark from Breeze

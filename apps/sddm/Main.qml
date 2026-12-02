@@ -9,7 +9,7 @@ import QtQuick.Window
 import QtQuick.Controls
 import QtQuick.Layouts
 
-// ROS sign-in screen (SDDM theme).
+// LOS sign-in screen (SDDM theme).
 //
 // Same constraints as the lock screen, and the same reason for them: this is
 // SDDM's greeter process, not the shell. No Quickshell, no Kos.Ui, and -- for
@@ -120,8 +120,8 @@ Item {
     Rectangle {
         anchors.fill: parent
         gradient: Gradient {
-            GradientStop { position: 0.0; color: "#101831" }
-            GradientStop { position: 1.0; color: "#27193f" }
+            GradientStop { position: 0.0; color: "#141727" }
+            GradientStop { position: 1.0; color: "#1d2137" }
         }
     }
 

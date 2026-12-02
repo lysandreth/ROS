@@ -21,7 +21,7 @@ ApplicationWindow {
     minimumHeight: 540
     font.pixelSize: 13
     visible: true
-    title: I18n.tr("ROS settings")
+    title: I18n.tr("LOS settings")
     color: "transparent"
     background: Item {}
     readonly property alias settingsScene: settingsScene
@@ -171,31 +171,31 @@ ApplicationWindow {
             return color.r * 0.2126 + color.g * 0.7152 + color.b * 0.0722 < 0.5
         }
         // One role, two forms. The tonal form takes the shared Material 3 scheme
-        // (rebuilt from the accent the shell sent); the glass form uses ROS colours.
+        // (rebuilt from the accent the shell sent); the glass form uses LOS colours.
         // Role names are the shared implementation's own (ROLE_SPEC keys:
         // surface_container_low, on_surface_variant, ...), not camelCase. They
         // have to be spelled the way MaterialColorScheme.mjs builds them: a name
         // it does not emit resolves to undefined, and every one of those used to
         // fall back to the iPadOS literal, which left the whole window looking
         // like the other form while claiming to be Material.
-        function role(name, rosValue) {
+        function role(name, losValue) {
             if (!window.materialForm)
-                return rosValue
+                return losValue
             const value = window.materialPalette[name]
-            return value === undefined ? rosValue : value
+            return value === undefined ? losValue : value
         }
         // Opaque neutral planes; optical material belongs to floating controls.
-        readonly property color background: role("surface", dark ? "#15192b" : "#f6f5fc")
-        readonly property color sidebar: role("surface_container_low", dark ? "#15192b" : "#efedf8")
+        readonly property color background: role("surface", dark ? "#171c30" : "#fcf8f5")
+        readonly property color sidebar: role("surface_container_low", dark ? "#171c30" : "#f4eee9")
         readonly property color contentSurface: role("surface_container_low", dark ? "#101426" : "#FFFFFF")
         readonly property color primaryText: role("on_surface", dark ? "#F2F2F2" : "#262626")
         readonly property color secondaryText: role("on_surface_variant", dark ? "#ABABAB" : "#737373")
         readonly property color tertiaryText: role("outline", dark ? "#858585" : "#858585")
-        readonly property color card: role("surface_container", dark ? "#15192b" : "#f6f5fc")
+        readonly property color card: role("surface_container", dark ? "#171c30" : "#fcf8f5")
         readonly property color separator: role("outline_variant", dark ? "#323857" : "#e4e0ef")
         readonly property color divider: role("outline_variant", dark ? "#272e4a" : "#d7d2e6")
-        readonly property color searchField: role("surface_container_high", dark ? "#29304e" : "#eeeaf8")
-        readonly property color selected: role("primary", dark ? "#6e51bf" : "#6846b4")
+        readonly property color searchField: role("surface_container_high", dark ? "#2a3149" : "#f0e8e1")
+        readonly property color selected: role("primary", dark ? "#a5401d" : "#a13c18")
         // The container a selected item sits in. M3 carries selection with
         // secondaryContainer; the iPadOS form keeps the translucent wash.
         readonly property color selectedContainer: role("secondary_container", dark
@@ -211,12 +211,12 @@ ApplicationWindow {
         readonly property color iconMuted: role("on_surface_variant", dark ? "#98989d" : "#6d6d72")
         readonly property color selectedForeground: role("on_secondary_container", "#FFFFFF")
         // Controls that take a single accent (sliders, switches) read this.
-        readonly property color accent: role("primary", dark ? "#a88df5" : "#6846b4")
+        readonly property color accent: role("primary", dark ? "#ff925f" : "#a13c18")
         readonly property color floatingBorder: role("outline", dark
             ? Qt.rgba(1, 1, 1, 0.075) : Qt.rgba(0, 0, 0, 0.055))
         readonly property color floatingShadow: dark
             ? Qt.rgba(0, 0, 0, 0.42) : Qt.rgba(0.17, 0.21, 0.30, 0.16)
-        readonly property color previewPane: dark ? "#101426" : "#f0eef9"
+        readonly property color previewPane: dark ? "#101426" : "#f5eee9"
         readonly property color previewBar: dark ? "#2c2d35" : "#ffffff"
         readonly property color previewTaskbar: dark ? "#1e2028" : "#ffffff"
         readonly property color previewDock: dark ? "#323540" : "#ffffff"
